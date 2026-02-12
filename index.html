@@ -175,5 +175,39 @@
       </div>
     </div>
   </div>
+
+  <script>
+    let upCount = 0;
+    let downCount = 0;
+    let health = 0;
+
+    const btnUp = document.getElementById('btn-up');
+    const btnDown = document.getElementById('btn-down');
+    const countUpEl = document.getElementById('count-up');
+    const countDownEl = document.getElementById('count-down');
+    const scoreEl = document.getElementById('score');
+
+    function updateCounter() {
+      countUpEl.textContent = upCount;
+      countDownEl.textContent = downCount;
+      const score = upCount - downCount;
+      scoreEl.textContent = score;
+      scoreEl.className = score > 0 ? 'positive' : score < 0 ? 'negative' : 'zero';
+    }
+
+    btnUp.addEventListener('click', () => {
+      upCount++;
+      health++;
+      updateCounter();
+    });
+
+    btnDown.addEventListener('click', () => {
+      downCount++;
+      health--;
+      updateCounter();
+    });
+
+    updateCounter();
+  </script>
 </body>
 </html>
