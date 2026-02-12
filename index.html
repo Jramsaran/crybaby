@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crybaby</title>
+  <style>
+    /* CSS Reset */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Flexbox column layout, full viewport height */
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #fafafa;
+    }
+
+    /* Canvas takes top 60% */
+    #tree-canvas {
+      flex: 3;
+      width: 100%;
+      display: block;
+      background: linear-gradient(to bottom, #d4edfc, #e8f5e9);
+    }
+
+    /* Controls area takes bottom 40% */
+    .controls {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px;
+      background: #ffffff;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    /* Emoji feedback area */
+    #emoji-area {
+      min-height: 36px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Button row */
+    .button-row {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Buttons: large touch targets, green/red tints */
+    .button-row button {
+      min-height: 60px;
+      min-width: 80px;
+      padding: 12px 24px;
+      font-size: 2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    #btn-up {
+      background: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    #btn-up:hover {
+      background: #a5d6a7;
+    }
+
+    #btn-down {
+      background: #ffcdd2;
+      color: #c62828;
+    }
+
+    #btn-down:hover {
+      background: #ef9a9a;
+    }
+
+    /* Button press animation */
+    .button-row button:active {
+      transform: scale(0.95);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Counter row: flexbox, centered, sans-serif */
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      font-family: inherit;
+    }
+
+    .counter-row .label {
+      color: #666;
+      font-size: 0.85rem;
+      margin-right: 4px;
+    }
+
+    .counter-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .divider {
+      color: #ccc;
+      font-size: 1.2rem;
+    }
+
+    /* Score color classes */
+    .positive {
+      color: green;
+    }
+
+    .negative {
+      color: red;
+    }
+
+    .zero {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="tree-canvas"></canvas>
+
+  <div class="controls">
+    <div id="emoji-area"></div>
+
+    <div class="button-row">
+      <button id="btn-up" aria-label="Thumbs up">&#x1F44D;</button>
+      <button id="btn-down" aria-label="Thumbs down">&#x1F44E;</button>
+    </div>
+
+    <div class="counter-row">
+      <div class="counter-item">
+        <span class="label">&#x1F44D;</span>
+        <span id="count-up">0</span>
+      </div>
+      <span class="divider">|</span>
+      <div class="counter-item">
+        <span class="label">&#x1F44E;</span>
+        <span id="count-down">0</span>
+      </div>
+      <span class="divider">|</span>
+      <div class="counter-item">
+        <span class="label">Score:</span>
+        <span id="score" class="zero">0</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
